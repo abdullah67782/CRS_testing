@@ -1,7 +1,7 @@
 # CRS API: testing and structured logging
 
 CSC337 Advanced Web Technologies, Lab 14 (API Testing and Structured Logging).
-Muhammad Abdullah, SP23-BA-027.
+Muhammad Abdullah, SP23-BAI-027.
 
 An Express 5 + MongoDB course registration API with JWT roles (student, teacher, admin), tested three ways:
 
@@ -21,7 +21,7 @@ npm test                    # Jest + Supertest
 npm run build:collection    # writes postman/crs.collection.json and postman/local.env.json
 npm run test:api            # starts the API, runs Newman, stops the API
 npm start                   # API on http://localhost:3000
-powershell -ExecutionPolicy Bypass -File scripts\trace.ps1 -RollNo sp23-ba-027   # trace one request in server.log
+powershell -ExecutionPolicy Bypass -File scripts\trace.ps1 -RollNo sp23-bai-027   # trace one request in server.log
 ```
 
 With a real database: set `MONGO_URI=mongodb://127.0.0.1:27017/crs_test` and run `npm run seed` first.
@@ -51,4 +51,4 @@ crs-web/        Next.js route handler + test (activity 14.5 contrast)
 screenshots/    task 4 CI runs
 ```
 
-The full lab record is in `LAB14_REPORT.md` and `Lab14_Report_SP23-BA-027.docx`.
+The full lab record is in `LAB14_REPORT.md` and `Lab14_Report_SP23-BAI-027.docx`.
