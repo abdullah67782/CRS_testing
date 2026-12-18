@@ -24,7 +24,7 @@ describe('success', () => {
   });
   test('POST creates a course and returns Location', async () => {
     const res = await request(app).post('/api/v1/courses').set(bearer(auth.teacher())).send(good);
-    expect(res.status).toBe(200); // deliberately broken for the red CI run
+    expect(res.status).toBe(201);
     expect(res.headers.location).toMatch(/TST101$/);
     expect(res.body.data.enrolled).toBe(0);
   });
