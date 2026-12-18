@@ -1,4 +1,7 @@
-# Lab 14: API Testing and Structured Logging (CSC337)
+﻿# Lab 14: API Testing and Structured Logging (CSC337)
+
+**Name:** Muhammad Abdullah  
+**Roll no:** SP23-BA-027
 
 System under test: the Express CRS API (`createApp()` in `src/app.js`), MongoDB, JWT roles `student`, `teacher`, `admin`.
 
@@ -86,12 +89,12 @@ Changing the expected status of "Create course" from 201 to 200 gave `assertions
 
 ## Activity 14.4: one request across layers
 
-`scripts/trace.ps1 -RollNo <yourRollNo>` starts the server writing to `server.log`, creates `TRC101` with `x-correlation-id: task4-<rollNo>` and greps the log. Output from my run (rerun it with your roll number and paste yours):
+`scripts/trace.ps1 -RollNo <yourRollNo>` starts the server writing to `server.log`, creates `TRC101` with `x-correlation-id: task4-<rollNo>` and greps the log. Output of `scripts\trace.ps1 -RollNo sp23-ba-027`:
 
 ```
-{"level":30,...,"correlationId":"task4-ROLLNO","method":"POST","path":"/api/v1/courses","msg":"request received"}
-{"level":30,...,"correlationId":"task4-ROLLNO","event":"db.course.saved","code":"TRC101","msg":"db: course persisted"}
-{"level":30,...,"correlationId":"task4-ROLLNO","method":"POST","path":"/api/v1/courses/","status":201,"durationMs":21,"msg":"request completed"}
+{"level":30,"time":1797590614206,"service":"crs-api","correlationId":"task4-sp23-ba-027","method":"POST","path":"/api/v1/courses","msg":"request received"}
+{"level":30,"time":1797590614299,"service":"crs-api","correlationId":"task4-sp23-ba-027","event":"db.course.saved","code":"TRC101","msg":"db: course persisted"}
+{"level":30,"time":1797590614305,"service":"crs-api","correlationId":"task4-sp23-ba-027","method":"POST","path":"/api/v1/courses/","status":201,"durationMs":100,"msg":"request completed"}
 ```
 
 The order is route, service, route. The middle line comes from `course.service.js`, which never receives `req`: AsyncLocalStorage carries the id there. `tests/tracing.test.js` proves the same thing from the captured lines, and also checks the order.
@@ -141,9 +144,9 @@ Postman: "Get course by code" in `01_Success`, "Unknown course code (404 contrac
 Grep output for one traced request (failed login, from `scripts/trace.ps1`):
 
 ```
-{"level":30,...,"correlationId":"task4-ROLLNO-badlogin","method":"POST","path":"/api/auth/login","msg":"request received"}
-{"level":40,...,"correlationId":"task4-ROLLNO-badlogin","email":"teacher@example.com","msg":"login failed"}
-{"level":30,...,"correlationId":"task4-ROLLNO-badlogin","method":"POST","path":"/api/auth/login","status":401,"durationMs":101,"msg":"request completed"}
+{"level":30,"time":1797590614406,"service":"crs-api","correlationId":"task4-sp23-ba-027-badlogin","method":"POST","path":"/api/auth/login","msg":"request received"}
+{"level":40,"time":1797590614676,"service":"crs-api","correlationId":"task4-sp23-ba-027-badlogin","email":"teacher@example.com","msg":"login failed"}
+{"level":30,"time":1797590614743,"service":"crs-api","correlationId":"task4-sp23-ba-027-badlogin","method":"POST","path":"/api/auth/login","status":401,"durationMs":337,"msg":"request completed"}
 
 --- secrets in server.log (should be 0) ---
 0
