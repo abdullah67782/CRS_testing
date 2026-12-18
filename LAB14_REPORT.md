@@ -35,7 +35,7 @@ Demo accounts (Postman environment, seed script): `teacher@example.com`, `studen
 | Task 1: 404 contract tests + Postman requests in 01_Success and 02_Validation | `tests/graded.test.js`, `scripts/buildCollection.js` | done |
 | Task 2: PATCH matrix (200, 422 READ_ONLY_FIELD, 404, 403) + Postman requests | `src/routes/course.routes.js`, `tests/graded.test.js`, `scripts/buildCollection.js` | done |
 | Task 3: redaction and levels proven by tests + grep output | `tests/logging.test.js`, below | done |
-| Task 4: CI gate, red and green screenshots | `.github/workflows/api-tests.yml` | needs your GitHub push (steps below) |
+| Task 4: CI gate, red and green screenshots | `.github/workflows/api-tests.yml`, `screenshots/` | done (red run #2, green run #3) |
 
 ### API error contract
 
@@ -158,14 +158,15 @@ Repository: https://github.com/abdullah67782/CRS_testing. The workflow `.github/
 
 | Run | Commit | Result | Link |
 |---|---|---|---|
-| #1 first push | `Add roll number trace output to lab record` | green, all steps passed | https://github.com/abdullah67782/CRS_testing/actions/runs/50281186844 |
-| #2 red | `Break one assertion (red CI run)`: `expect(res.status).toBe(200)` in "POST creates a course" | **failure** at `npm test` (exit code 1); seed and Newman steps skipped | https://github.com/abdullah67782/CRS_testing/actions/runs/50281392216 |
-| #3 green | `Fix assertion (green CI run)`: back to `toBe(201)` | **success** | https://github.com/abdullah67782/CRS_testing/actions/runs/50281662100 |
+| #1 first push | `Add roll number trace output to lab record` | green, all steps passed | [run 50281186844](https://github.com/abdullah67782/CRS_testing/actions/runs/50281186844) |
+| #2 red | `Break one assertion (red CI run)`: `expect(res.status).toBe(200)` in "POST creates a course" | **failure** at `npm test` (exit code 1); seed and Newman steps skipped | [run 50281392216](https://github.com/abdullah67782/CRS_testing/actions/runs/50281392216) |
+| #3 green | `Fix assertion (green CI run)`: back to `toBe(201)` | **success** | [run 50281662100](https://github.com/abdullah67782/CRS_testing/actions/runs/50281662100) |
 
 Screenshots: `screenshots/task4-1-red-run.png` (red run), `screenshots/task4-2-green-run.png` (green run after the fix), `screenshots/task4-0-actions-list.png` (all three runs).
 
-![Red run](screenshots/task4-1-red-run.png)
-![Green run](screenshots/task4-2-green-run.png)
+![Figure 1: red CI run #2, fails at npm test](screenshots/task4-1-red-run.png)
+![Figure 2: green CI run #3 after the fix](screenshots/task4-2-green-run.png)
+![Figure 3: all three workflow runs](screenshots/task4-0-actions-list.png)
 
 ## Viva answers
 
