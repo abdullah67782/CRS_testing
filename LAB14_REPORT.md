@@ -152,14 +152,20 @@ Grep output for one traced request (failed login, from `scripts/trace.ps1`):
 0
 ```
 
-## Graded Task 4: CI gate (your steps)
+## Graded Task 4: CI gate
 
-The workflow is ready in `.github/workflows/api-tests.yml`. The screenshots have to come from your GitHub account:
+Repository: https://github.com/abdullah67782/CRS_testing. The workflow `.github/workflows/api-tests.yml` runs `npm test` and `npm run test:api` (after `npm run seed`) on every push and pull request.
 
-1. Create an empty GitHub repository and push this folder (`git remote add origin <url>`, then `git push -u origin main`).
-2. Open the **Actions** tab. The `api-tests` run should be green. Screenshot it.
-3. Break one assertion, for example change `expect(res.status).toBe(201)` to `toBe(200)` in `tests/courses.test.js`, commit and push. The run turns red at `npm test`. Screenshot it.
-4. Revert the change, push again, and screenshot the green run.
+| Run | Commit | Result | Link |
+|---|---|---|---|
+| #1 first push | `Add roll number trace output to lab record` | green, all steps passed | https://github.com/abdullah67782/CRS_testing/actions/runs/50281186844 |
+| #2 red | `Break one assertion (red CI run)`: `expect(res.status).toBe(200)` in "POST creates a course" | **failure** at `npm test` (exit code 1); seed and Newman steps skipped | https://github.com/abdullah67782/CRS_testing/actions/runs/50281392216 |
+| #3 green | `Fix assertion (green CI run)`: back to `toBe(201)` | **success** | https://github.com/abdullah67782/CRS_testing/actions/runs/50281662100 |
+
+Screenshots: `screenshots/task4-1-red-run.png` (red run), `screenshots/task4-2-green-run.png` (green run after the fix), `screenshots/task4-0-actions-list.png` (all three runs).
+
+![Red run](screenshots/task4-1-red-run.png)
+![Green run](screenshots/task4-2-green-run.png)
 
 ## Viva answers
 
