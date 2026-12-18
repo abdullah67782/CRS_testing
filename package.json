@@ -1,0 +1,42 @@
+{
+  "name": "crs-api",
+  "version": "1.0.0",
+  "description": "CSC337 Lab 14: CRS API with Supertest/Newman tests and structured logging",
+  "main": "src/app.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/seed.js",
+    "test": "cross-env NODE_ENV=test jest --runInBand",
+    "build:collection": "node scripts/buildCollection.js",
+    "newman:run": "newman run postman/crs.collection.json -e postman/local.env.json",
+    "test:api": "start-server-and-test start http://localhost:3000/health newman:run"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.15",
+    "pino": "^10.4.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.14",
+    "@types/node": "^26.6.12",
+    "cross-env": "^10.1.0",
+    "jest": "^29.7.0",
+    "mongodb-memory-server": "^12.0.0",
+    "newman": "^6.2.3",
+    "start-server-and-test": "^3.0.13",
+    "supertest": "^7.3.2",
+    "ts-jest": "^29.4.15",
+    "typescript": "^6.0.3"
+  },
+  "config": {
+    "mongodbMemoryServer": {
+      "version": "7.0.14"
+    }
+  }
+}
