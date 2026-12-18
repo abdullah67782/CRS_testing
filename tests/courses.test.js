@@ -1,4 +1,4 @@
-// tests/courses.test.js  (Activity 14.2): the 13-test matrix
+﻿// tests/courses.test.js  (Activity 14.2): the 13-test matrix
 const request = require('supertest');
 const mongoose = require('mongoose');
 const createApp = require('../src/app');
@@ -24,7 +24,7 @@ describe('success', () => {
   });
   test('POST creates a course and returns Location', async () => {
     const res = await request(app).post('/api/v1/courses').set(bearer(auth.teacher())).send(good);
-    expect(res.status).toBe(201);
+    expect(res.status).toBe(200); // deliberately broken for the red CI run
     expect(res.headers.location).toMatch(/TST101$/);
     expect(res.body.data.enrolled).toBe(0);
   });
